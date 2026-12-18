@@ -263,7 +263,8 @@ class SavedTracksViewModel(
                     }?.let { audioPlayerQueue.removeFromQueue(it) }
                 }
 
-                is TrackOptionsAction.ToggleFavorite -> {}
+                // Every track here is saved, so the toggle can only mean "remove"
+                is TrackOptionsAction.ToggleFavorite -> repository.removeSavedTracks(listOf(track.id))
                 is TrackOptionsAction.Download -> downloadManager.enqueue(track)
                 is TrackOptionsAction.ToggleBlacklist -> toggleTrackBlacklist(track)
                 is TrackOptionsAction.Share -> {
